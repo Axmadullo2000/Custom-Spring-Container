@@ -211,7 +211,6 @@ public class MyAnnotationConfigApplicationContext implements MyApplicationContex
             throw new RuntimeException("Bean not found for type: " + beanClass.getName() +
                     "\nAvailable beans: " + beansByType.keySet());
         }
-
         return beanClass.cast(bean);
     }
 
@@ -222,14 +221,13 @@ public class MyAnnotationConfigApplicationContext implements MyApplicationContex
             throw new RuntimeException("Bean not found with name: " + beanName +
                     "\nAvailable beans: " + beansByName.keySet());
         }
-
         return (T) bean;
     }
 
     @Override
     public Object getBean(String beanName, Class<?> beanClass) {
         Object bean = beansByName.get(beanName);
-        if (!beanClass.isInstance(bean)) {
+        if (bean == null || !beanClass.isInstance(bean)) {
             throw new RuntimeException("Bean not found: " + beanName + " of type " + beanClass.getName());
         }
         return bean;

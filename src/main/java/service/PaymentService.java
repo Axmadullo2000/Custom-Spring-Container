@@ -14,4 +14,8 @@ public class PaymentService {
         System.out.println("Processing payment...");
         paymentRepository.save();
     }
+
+    public PaymentRepository getPaymentRepository() {
+        return paymentRepository;
+    }
 }

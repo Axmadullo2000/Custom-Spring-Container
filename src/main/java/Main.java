@@ -1,7 +1,5 @@
 import context.MyAnnotationConfigApplicationContext;
 import context.MyApplicationContext;
-
-import service.OrderService;
 import service.PaymentService;
 
 
@@ -10,13 +8,15 @@ public class Main {
         MyApplicationContext ctx = new MyAnnotationConfigApplicationContext();
 
         PaymentService paymentService = ctx.getBean(PaymentService.class);
+
         PaymentService paymentService2 = ctx.getBean("paymentService");
         PaymentService paymentService3 = (PaymentService) ctx.getBean("paymentService", PaymentService.class);
 
         paymentService.processPayment();
 
-        OrderService orderService = ctx.getBean(OrderService.class);
-        orderService.checkout();
+        System.out.println(paymentService);
+        System.out.println(paymentService2);
+        System.out.println(paymentService3);
 
     }
 }
